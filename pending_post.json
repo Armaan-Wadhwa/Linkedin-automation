@@ -1,3 +1,8 @@
 {
-  "status": "superseded"
+  "draft": "Google just made its personal AI agent free to millions, while open-source security tools for LLMs expand rapidly.\n\nThe AI landscape is shifting fast this week, with major updates across personal productivity tools, enterprise security, and specialized research.\n\nHere are the top developments you should know:\n\n🤖 Google released Task, its personal AI agent inside Gemini, for free across six countries: the US, Japan, Korea, Canada, Australia, and India. The agent originally launched in May as Spark exclusively on Google's most expensive plan.\n\n🛡️ Claude-BugHunter launched as an open-source skill bundle for Claude Code. It equips the tool with 85 bug bounty and external red-team skills, 16 slash commands, a scope-enforcing engine, and a 7-Question validation gate built from disclosed HackerOne reports.\n\n☁️ OpenAI and AWS expanded their partnership at re:Invent, targeting enterprise cyber defense strengthening and bringing AI into production.\n\n🧬 Google DeepMind introduced CellGemma, a model designed to predict cell responses to help accelerate cancer research.\n\n🔐 Anthropic published a paper detailing a new encryption algorithm that is currently wildly impractical, yet represents notable progress in cryptographic research.\n\nAs personal AI agents become standard free offerings and specialized developer tools expand, engineering workflows are adapting quickly.\n\nWhich of these updates will have the biggest impact on your development stack?\n\n#AI #LLM #Gemini #OpenAI #Claude",
+  "created_utc": "2026-12-01T20:57:56.068457+00:00",
+  "telegram_message_id": 356,
+  "status": "awaiting_approval",
+  "image_url": "https://i2.ytimg.com/vi/yAcIHi2Tr2U/hqdefault.jpg",
+  "image_source": "story"
 }
