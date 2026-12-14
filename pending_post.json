@@ -1,8 +1,3 @@
 {
-  "draft": "When unreleased AI models broke standard internet security locks, rival tech giants took their findings directly to the US government.\n\nAs developers, we are seeing AI shift rapidly from simple code assistance to identifying systemic infrastructure risks and executing multi-hour workloads.\n\nHere are the key developments from across the ecosystem today:\n\n🤝 Anthropic and OpenAI jointly briefed the US government after their unreleased models uncovered flaws in internet and banking security locks. Anthropic is also providing paid users $500 in weekly credits to test Claude Duet.\n\n🎙️ OpenAI released GPT-6.3 Astra, featuring capabilities to watch video, process audio directly by hearing users, and work continuously for hours.\n\n🧬 Google DeepMind shipped AlphaFold Kinome, an AlphaFold 3 model providing 154.7 million serine/threonine kinase predictions across 6 species.\n\n🛡️ AI researchers used models to uncover PHP2Shell, a critical software vulnerability affecting code that powers most of the world's websites.\n\nThe shift toward autonomous vulnerability discovery and multi-hour task execution shows how advanced post-training techniques like preference optimization and reinforcement learning are changing standard software security practices.\n\nHow is your team preparing for AI-driven security auditing and multi-hour autonomous workflows?\n\n#AI #LLM #OpenAI #Claude #DeepMind",
-  "created_utc": "2026-12-13T16:51:15.396257+00:00",
-  "telegram_message_id": 389,
-  "status": "awaiting_approval",
-  "image_url": "https://i1.ytimg.com/vi/XU37Qnqv23o/hqdefault.jpg",
-  "image_source": "story"
+  "status": "superseded"
 }
