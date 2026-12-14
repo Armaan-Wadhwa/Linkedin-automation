@@ -1,3 +1,8 @@
 {
-  "status": "superseded"
+  "draft": "When AI rivals join forces to alert the US government about security risks, the entire developer community should take note.\n\nHere are the key technical updates from today:\n\n🛡️ Anthropic and OpenAI teamed up to notify the US government after their unreleased models found vulnerabilities in the security locks protecting the internet and banking apps.\n\n👁️ OpenAI launched GPT-6.3 Astra, a model capable of processing video feeds and working continuously for hours.\n\n💳 Anthropic is offering paid users $500 in weekly Claude Duet credits across 150+ countries through January 8th, subject to a $75 daily limit.\n\n⚡ Google released Nano Banana 3 alongside an upgraded Gemini Live experience and a new Gemini agent designed to stay steps ahead.\n\n🎄 OpenAI partnered with NORAD for the Holiday Workshop, letting users design toys, dress up elves, and rewrite holiday stories.\n\nAs a developer, seeing competing labs jointly disclose automated vulnerability discoveries to regulators is a significant shift in safety coordination. \n\nThe introduction of models like GPT-6.3 Astra also points toward longer execution horizons for background tasks and agent workflows.\n\nWhich of these updates will impact your workflow the most this week?\n\n#AI #OpenAI #Claude #Gemini #LLM",
+  "created_utc": "2026-12-14T19:03:11.101917+00:00",
+  "telegram_message_id": 392,
+  "status": "awaiting_approval",
+  "image_url": "https://i2.ytimg.com/vi/mMGeqz0qcWo/hqdefault.jpg",
+  "image_source": "story"
 }
