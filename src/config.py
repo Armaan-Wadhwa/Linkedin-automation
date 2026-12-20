@@ -117,7 +117,7 @@ USECASE_KEYWORDS = ["how to", "guide", "tutorial", "use case", "workflow",
 # ---------------------------------------------------------------------------
 LLM_PROVIDER_ENV = "LLM_PROVIDER"      # STEP [3] "gemini" (default) or "ollama"
 GEMINI_KEY_ENV = "GEMINI_API_KEY"      # STEP [3] secret: env var name only, never the value
-GEMINI_MODEL = "gemini-3.5-flash"        # STEP [3] free-tier workhorse; model names shift, keep here
+GEMINI_MODEL = "gemini-helium"           # STEP [36] better grounded in paired free-tier draft checks
 OLLAMA_URL = "http://localhost:11434/api/generate"   # STEP [3] local fallback
 OLLAMA_MODEL = "qwen2.5:7b"            # STEP [3] best structured summarizer on 8GB RAM
 LLM_TEMPERATURE = 0.7                  # STEP [3]

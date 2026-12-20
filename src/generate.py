@@ -65,16 +65,14 @@ def build_prompt(stories):
 # ---------------------------------------------------------------------------
 def _call_gemini(prompt):
     from google import genai  # lazy import: not needed for Ollama-only setups
-    from google.genai import types
 
     api_key = os.environ.get(config.GEMINI_KEY_ENV)
     if not api_key:
         raise RuntimeError(f"{config.GEMINI_KEY_ENV} is not set")
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
-        model=config.GEMINI_MODEL,
+        model=config.GEMINI_MODEL,  # STEP [36] Helium uses its own sampling defaults.
         contents=prompt,
-        config=types.GenerateContentConfig(temperature=config.LLM_TEMPERATURE),
     )
     text = (response.text or "").strip()
     if not text:
