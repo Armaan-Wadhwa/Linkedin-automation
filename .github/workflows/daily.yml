@@ -2,29 +2,21 @@
 # still NO posting — Run B reads the Approve/Reject decision).   # STEP [8]
 #
 # Cron notes (from project gotchas):
-# - GitHub cron is UTC and best-effort. Target post time is ~9:00 AM IST
-#   (03:30 UTC); we schedule ~35 min early on an odd minute to absorb delays.
-# - Free accounts: scheduled workflows require a public repo and are disabled
-#   after 60 days of repo inactivity — the runs.log commit below keeps the
-#   repo active on every run, success or failure.
+# STEP [37] Target Telegram delivery is 09:00 IST (03:30 UTC). GitHub cron
+# STEP [37] is best-effort. Use free standard runners on this public repo.
+# STEP [37] The runs.log commit keeps the repo active on every run.
 
 name: daily-digest
 
 on:
   schedule:
-    # STEP [31] FOUR morning crons, not one. GitHub's scheduled events are
-    # STEP [31] best-effort and this repo loses most of them: the single 02:53Z
-    # STEP [31] cron landed 03:30Z through Aug 26 (on target) and then drifted to
-    # STEP [31] 07:21-08:56Z (12:51-14:26 IST) from Aug 27. Four chances 18 min
-    # STEP [31] apart means a dropped, delayed, or concurrency-cancelled event
-    # STEP [31] doesn't cost the day. main.py's already_ran_today() guard is what
-    # STEP [31] makes this safe — the first cron GitHub actually starts writes the
-    # STEP [31] draft, the other three exit 0 without generating. Odd minutes on
-    # STEP [31] purpose: GitHub is most congested at :00.
-    - cron: '53 2 * * *'   # 08:23 IST
-    - cron: '11 3 * * *'   # 08:41 IST
-    - cron: '29 3 * * *'   # 08:59 IST
-    - cron: '47 3 * * *'   # 09:17 IST
+    # STEP [37] Stagger attempts across hours so one late scheduler window
+    # STEP [37] does not delay every attempt. Gate delivery by actual IST below.
+    - cron: '37 0-2,11-23 * * *'   # STEP [37] hourly, 17:07 through 08:07 IST
+    - cron: '17,57 20-22 * * *'    # STEP [37] extra attempts around the recent 6h delay
+    - cron: '53 2 * * *'           # STEP [37] 08:23 IST, absorbs shorter delays
+    - cron: '11,23,41 3 * * *'     # STEP [37] 08:41, 08:53, 09:11 IST
+    - cron: '13 4 * * *'           # STEP [37] 09:43 IST recovery attempt
   workflow_dispatch: {}     # manual runs for testing
 
 permissions:
@@ -43,9 +35,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           # STEP [25] Check out the branch TIP, not the SHA pinned at run creation.
-          # STEP [25] daily.yml cron '53 2 * * *' lands on the SAME minute as
-          # STEP [25] approve.yml's '23,53 * * * *'; both share the daily-digest
-          # STEP [25] concurrency group, so they serialize. When approve.yml runs
+          # STEP [37] daily.yml and approve.yml share the daily-digest group,
+          # STEP [37] so they serialize even if their schedules are delayed.
+          # STEP [25] When approve.yml runs
           # STEP [25] first it pushes a commit; a stale creation-time checkout would
           # STEP [25] then build on pre-approve code and the later 'git pull --rebase'
           # STEP [25] CONFLICTS on pending_post.json + runs.log (full rewrites don't
@@ -53,16 +45,33 @@ jobs:
           # STEP [25] use this ref for this exact race; daily.yml matches them.
           ref: ${{ github.event.repository.default_branch }}   # STEP [25]
 
+      - name: Check scheduled delivery window   # STEP [37]
+        id: window   # STEP [37]
+        if: github.event_name == 'schedule'   # STEP [37]
+        env:   # STEP [37]
+          SCHEDULE_CRON: ${{ github.event.schedule }}   # STEP [37]
+        run: |   # STEP [37]
+          clock_ist="$(TZ=Asia/Kolkata date +%H%M)"   # STEP [37]
+          echo "Cron '$SCHEDULE_CRON' reached a runner at ${clock_ist:0:2}:${clock_ist:2:2} IST"   # STEP [37]
+          # STEP [37] Leave room for the 15-minute job before local midnight.
+          if [[ "$clock_ist" < "0850" || "$clock_ist" > "2330" ]]; then   # STEP [37]
+            echo "skip=true" >> "$GITHUB_OUTPUT"   # STEP [37]
+            echo "Outside the 08:50-23:30 IST draft window"   # STEP [37]
+          fi   # STEP [37]
+
       - name: Set up Python
+        if: steps.window.outputs.skip != 'true'   # STEP [37]
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
 
       - name: Install dependencies
+        if: steps.window.outputs.skip != 'true'   # STEP [37]
         run: pip install -r requirements.txt
 
       - name: Generate draft
+        if: steps.window.outputs.skip != 'true'   # STEP [37]
         id: gen
         continue-on-error: true   # so the log/commit steps below always run
         env:
@@ -83,7 +92,10 @@ jobs:
 
       - name: Append run log (keeps repo active)
         if: always()
-        run: echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') outcome=${{ steps.gen.outcome }}" >> runs.log
+        env:   # STEP [37]
+          RUN_OUTCOME: ${{ steps.window.outputs.skip == 'true' && 'outside_window' || steps.gen.outcome }}   # STEP [37]
+          SCHEDULE_CRON: ${{ github.event.schedule }}   # STEP [37]
+        run: echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') outcome=$RUN_OUTCOME schedule=${SCHEDULE_CRON:-manual}" >> runs.log   # STEP [37]
 
       - name: Commit history and run log
         if: always()
@@ -111,7 +123,7 @@ jobs:
       # STEP [22] success(), so after an install failure the guard would itself be
       # STEP [22] skipped and assert nothing.
       - name: Fail the run if generation failed
-        if: always() && steps.gen.outcome != 'success'   # STEP [22]
+        if: always() && steps.window.outputs.skip != 'true' && steps.gen.outcome != 'success'   # STEP [37]
         run: |
           echo "generate outcome='${{ steps.gen.outcome }}' ('skipped' = an earlier setup/install step failed)"   # STEP [22]
           exit 1
