@@ -1751,3 +1751,4 @@
 2026-12-21 10:26:27 UTC outcome=success schedule=11,23,41 3 * * *
 2026-12-21 11:42:35 UTC outcome=success schedule=13 4 * * *
 2026-12-21 17:11:55 UTC approve outcome=success
+2026-12-21 20:24:10 UTC outcome=outside_window schedule=37 0-2,11-23 * * *
