@@ -1,8 +1,3 @@
 {
-  "draft": "Two major AI labs just took opposite approaches to advanced research access.\n\nLooking across the past 24 hours of AI news, the divide between outright restrictions and gated access programs is hard to miss.\n\n🔒 Anthropic debuted Claude Opus 5.6 and Claude Sonnet 5.6 on Monday for everyday coding and professional work, while blocking its models from helping with more forms of AI research.\n\n💬 On Hacker News, \"I'm canceling my Anthropic Max subscription\" hit 195 points and 21 comments over restrictions on mathematics, research, biology, and security.\n\n🛡️ OpenAI introduced GPT-6.2 Cyber for vulnerability research and binary reverse engineering, with early access through Daybreak Red.\n\n🧭 OpenAI also launched OpenAI Voyager, giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems.\n\nAs a software developer watching these releases, the practical question is no longer just which model writes better code.\n\nOne path restricts what standard models will help with across sensitive domains. The other routes specialized models like GPT-6.2 Cyber through gated programs such as Daybreak Red and OpenAI Voyager.\n\nNeither approach leaves frontier research open to every paying user. For developers and security practitioners, access policies now shape daily workflows as much as model quality.\n\nWhen you need models for security or research work, do you prefer gated access programs over broader research restrictions, or would you switch providers altogether?\n\n#AI #LLM #Claude #OpenAI #Cybersecurity",
-  "created_utc": "2026-12-22T09:27:37.242205+00:00",
-  "telegram_message_id": 419,
-  "status": "awaiting_approval",
-  "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS522_AGI_C.jpg?quality=90#038;strip=all&#038;crop=0,0,100,100",
-  "image_source": "story"
+  "status": "superseded"
 }
