@@ -2,7 +2,11 @@
   "draft": "Claiming you solved major math problems without showing your work is a strange direction for AI labs.\n\nAs a developer tracking these releases daily, verification matters far more to me than headlines.\n\nFour developments stood out from today's releases:\n\n📐 Mathematicians are challenging OpenAI and Anthropic to \"show your work\" after claims of solving major math problems, noting both seem to have stopped properly announcing them.\n\n🤖 Anthropic launched Claude Opus 5.6 and Sonnet 5.6 among 6 new Claude updates. People built a supercar from a rough sketch and a car mount that passed its test yet still didn't fit.\n\n🛡️ Google DeepMind shared an early assessment of its built-in security oversight agent for real-time oversight of AI agents.\n\n✨ A Gemini blog post looked at how the team got Gemini back to the frontier, picturing Melvin Johnson with Helium and Neon model cards.\n\nThe common thread I keep seeing is the gap between announcing progress and letting people verify it.\n\nA car mount passing its test without fitting, or a math claim without a proof, reminds me why independent checks remain the hard part of engineering.\n\nThat is also why DeepMind publishing an early assessment of a built-in security oversight agent stood out to me today.\n\nI pay far more attention to reproducible proofs, clear release details, and built-in oversight than to headline claims.\n\nWhere do you stand: should AI labs be expected to publish full proofs before claiming they solved a major math problem?\n\n#AI #LLM #Claude #Gemini #OpenAI",
   "created_utc": "2026-12-23T09:15:25.956033+00:00",
   "telegram_message_id": 421,
-  "status": "awaiting_approval",
+  "status": "posted",
   "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS537_AI_MATH_8.jpg?quality=90#038;strip=all&#038;crop=0,0,100,100",
-  "image_source": "story"
+  "image_source": "story",
+  "decided_utc": "2026-12-23T13:11:19.745647+00:00",
+  "callback_update_id": 523661632,
+  "posted_utc": "2026-12-23T13:11:23.933298+00:00",
+  "linkedin_post_id": "urn:li:share:7541490641147580416"
 }
