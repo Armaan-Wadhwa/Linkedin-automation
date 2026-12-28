@@ -56,7 +56,6 @@ jobs:
         continue-on-error: true   # so the log/commit steps below always run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}    # not used by emit, but harmless + future-proof
-          REDDIT_FEED_PARAMS: ${{ secrets.REDDIT_FEED_PARAMS }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python src/emit_candidates.py

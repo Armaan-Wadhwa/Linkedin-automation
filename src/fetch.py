@@ -4,8 +4,6 @@ fetch.py — Fetch all configured feeds and return a normalized story list.
 Guarantees:
 - A failing source NEVER crashes the run: every source is wrapped in
   try/except; failures are logged and skipped.
-- Reddit requests are throttled (REDDIT_DELAY_S) and use the optional
-  authenticated feed token from the environment (never logged).
 - Feeds are NOT assumed to be sorted; each source is sorted newest-first
   here and capped at MAX_ENTRIES_PER_SOURCE.
 - HN entries are keyword-filtered for AI relevance.
@@ -158,21 +156,11 @@ def _hn_is_ai(title):
     return False
 
 
-def _prepare_url(url):
-    """Apply Reddit throttle + optional authenticated feed params."""
-    if "reddit.com" in url:
-        time.sleep(config.REDDIT_DELAY_S)
-        params = os.environ.get(config.REDDIT_PARAMS_ENV, "")
-        if params:
-            url = f"{url}?{params.lstrip('?')}"
-    return url
-
-
 def fetch_source(source_id, name, url, priority):
     """Fetch one feed. Returns a list of story dicts; [] on any failure."""
     try:
         resp = requests.get(
-            _prepare_url(url),
+            url,  # STEP [40] the configured feeds are public RSS/Atom endpoints
             headers={"User-Agent": config.USER_AGENT},
             timeout=config.TIMEOUT,
             allow_redirects=True,

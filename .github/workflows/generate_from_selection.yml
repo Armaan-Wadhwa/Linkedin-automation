@@ -84,7 +84,6 @@ jobs:
         continue-on-error: true   # so the log/commit steps below always run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          REDDIT_FEED_PARAMS: ${{ secrets.REDDIT_FEED_PARAMS }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}

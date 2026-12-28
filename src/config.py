@@ -36,8 +36,6 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
 TIMEOUT = 20                 # seconds per feed request
-REDDIT_DELAY_S = 6           # FIX [5] 3->6s: token worked but 3s bursts still 429'd
-REDDIT_PARAMS_ENV = "REDDIT_FEED_PARAMS"  # env var: "feed=TOKEN&user=NAME"
 MAX_ENTRIES_PER_SOURCE = 30  # some feeds ship 1000+ entries; cap the newest N
 
 # ---------------------------------------------------------------------------
@@ -58,12 +56,14 @@ SOURCES = [
     (8,  "MarkTechPost",              "https://www.marktechpost.com/feed/",                                                         3),
     # STEP [30] id 9 (r/Anthropic) removed at Harvey's request. The id is RETIRED,
     # STEP [30] not free for reuse: history.json holds hashes recorded under it.
-    (10, "r/LocalLLaMA",              "https://www.reddit.com/r/LocalLLaMA/.rss",                                                   2),  # FIX [5] 4->2
-    (11, "r/OpenAI",                  "https://www.reddit.com/r/OpenAI/.rss",                                                       2),  # FIX [5] 4->2
+    # STEP [40] Reddit retired public RSS. IDs 10 and 11 stay retired.
+    (22, "Lobsters AI",                "https://lobste.rs/t/ai.rss",                                                               2),  # STEP [40]
+    (23, "Simon Willison LLMs",       "https://simonwillison.net/tags/llms.atom",                                                  2),  # STEP [40]
     (12, "Vaibhav Sisinty (YouTube)", "https://www.youtube.com/feeds/videos.xml?channel_id=UClXAalunTPaX1YV185DWUeg",               4),
     (13, "Hugging Face Blog",         "https://huggingface.co/blog/feed.xml",                                                       4),
     (14, "The Verge AI",              "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",                          3),
-    (15, "VentureBeat AI",            "https://venturebeat.com/category/ai/feed/",                                                  3),
+    # STEP [40] VentureBeat's AI feed rate-limits the runner. ID 15 stays retired.
+    (24, "TechCrunch AI",            "https://techcrunch.com/category/artificial-intelligence/feed/",                            3),  # STEP [40]
     (16, "Ars Technica AI",           "https://arstechnica.com/ai/feed/",                                                           3),
     (17, "HN frontpage",              "https://hnrss.org/frontpage",                                                                3),
     (19, "Meta AI Blog (Olshansk)",   "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml",           4),
@@ -92,7 +92,7 @@ MAX_STORY_AGE_H = 48         # STEP [2] discard stories older than this (or unda
 RECENCY_MAX_POINTS = 12      # FIX [5] 24->12: recency is a tiebreaker, not the dominator
 TOP_N_STORIES = 5            # STEP [2] stories handed to the LLM
 MAX_PER_SOURCE_IN_TOP = 2    # FIX [5] source diversity in the final selection
-COMMUNITY_SOURCE_IDS = {10, 11, 17}     # FIX [5] Reddit + HN: chatter, not announcements  # STEP [30] 9 dropped with the source
+COMMUNITY_SOURCE_IDS = {17, 22, 23}     # STEP [40] HN, Lobsters and independent commentary
 COMMUNITY_TOPIC_FACTOR = 0.5            # FIX [5] community posts get half the topic bonus
 HISTORY_FILE = "history.json"      # STEP [2] committed story-hash log (repo root)
 HISTORY_RETENTION_DAYS = 30        # STEP [2] prune hashes older than this

@@ -48,8 +48,7 @@ approval (two-run pattern) → LinkedIn Posts API → commit history log to repo
   ranking, and LLM constants. No secrets ever (env-var *names* only).
 - `src/fetch.py` — `fetch_all()` → list of story dicts
   `{source_id, source_name, priority, title, link, summary, published}`.
-  Per-source fault isolation; Reddit throttle (6s) + `REDDIT_FEED_PARAMS`
-  env token (never logged); feeds sorted newest-first; 30/source cap;
+  Per-source fault isolation; feeds sorted newest-first; 30/source cap;
   HN AI-keyword filter (excludes "Launch HN"/"Ask HN"); YouTube transcript
   enrichment pass for source_id 12 only (STEP 16, own try/except, capped at
   `YT_MAX_ENRICH`, skipped cleanly if the library isn't installed).
@@ -310,10 +309,9 @@ approval (two-run pattern) → LinkedIn Posts API → commit history log to repo
   within ~25s on 2026-08-06 and failed the day, which is why STEP 27 added the
   503-only phase-2 tail. The model is still correct (the 503 is Google's overload
   response, not retirement). Keep model name in config only.
-- Reddit `.rss` needs the personal feed token (`REDDIT_FEED_PARAMS` =
-  `feed=...&user=...` from reddit.com/prefs/feeds) AND 6s spacing; expect
-  429s from GitHub Actions datacenter IPs anyway — non-fatal by design.
-  Token dies if Harvey changes his Reddit password.
+- **STEP 40** Reddit retired public RSS. Lobsters AI and Simon Willison's LLM
+  feed now supply community and practitioner coverage. TechCrunch AI replaces the
+  VentureBeat AI feed after repeated HTTP 429 responses from GitHub Actions.
 - blog.google feeds use the post-redirect URLs already in config.
 - Community feeds (taobojlen, Olshansk×4) are slow-cadence but alive; feeds
   are NOT reliably sorted — never trust `entries[0]`, use max-date (done).
@@ -480,7 +478,6 @@ already degrade safely; retrying them adds risk/noise for no real gain).
 
 ## Testing conventions
 - Local: run modules directly (`python src/main.py` from root, or from `src/`
-  — both work). Env vars per run: `GEMINI_API_KEY`, `REDDIT_FEED_PARAMS`,
-  optional `LLM_PROVIDER=ollama`.
+  — both work). Env vars per run: `GEMINI_API_KEY`, optional `LLM_PROVIDER=ollama`.
 - Never commit `.env`, `history.json` conflicts, or anything secret-shaped.
 - After each task: syntax check + a real or stubbed run before showing Harvey.
