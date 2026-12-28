@@ -1,0 +1,87 @@
+# STEP [39] Run B for the authenticated Telegram webhook transport.
+name: telegram-webhook-approval
+
+on:
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: 'Signed Telegram receipt with pseudonymous sender'
+        required: true
+        type: string
+      signature:
+        description: 'Receipt HMAC'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  approve:
+    if: vars.TELEGRAM_WEBHOOK_ENABLED == 'true' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out current draft state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Record verified Telegram update
+        id: record
+        env:
+          TELEGRAM_APPROVAL_RECEIPT: ${{ inputs.receipt }}
+          TELEGRAM_APPROVAL_SIGNATURE: ${{ inputs.signature }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python src/webhook_approval.py record
+
+      - name: Commit verified update before publishing
+        if: steps.record.outputs.action != ''
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pending_post.json
+          git commit -m "chore: record Telegram webhook decision [skip ci]"
+          git push
+
+      - name: Apply verified approval or rejection
+        id: finish
+        if: steps.record.outputs.action == 'approve' || steps.record.outputs.action == 'reject'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          LINKEDIN_TOKEN_ISSUED_UTC: ${{ secrets.LINKEDIN_TOKEN_ISSUED_UTC }}
+        run: python src/webhook_approval.py finish
+
+      - name: Commit publish outcome and run log
+        if: always() && (steps.finish.outcome == 'success' || steps.finish.outcome == 'failure')
+        env:
+          FINISH_OUTCOME: ${{ steps.finish.outcome }}
+        run: |
+          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') webhook outcome=$FINISH_OUTCOME" >> runs.log
+          git add pending_post.json runs.log
+          git commit -m "chore: record Telegram webhook outcome [skip ci]"
+          git pull --rebase
+          git push
+
+      - name: Fail the run if publishing failed
+        if: always() && steps.finish.outcome == 'failure'
+        run: exit 1

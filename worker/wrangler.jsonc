@@ -1,0 +1,11 @@
+{
+  "name": "linkedin-digest-telegram-approval",
+  "main": "approval.mjs",
+  "compatibility_date": "2026-12-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "GITHUB_REPOSITORY": "Armaan-Wadhwa/Linkedin-automation",
+    "GITHUB_REF": "main"
+  }
+}

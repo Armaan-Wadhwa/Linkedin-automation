@@ -217,15 +217,16 @@ def _confirm(token, chat_id, message_id, cq, status, skip_message=False):
     # tap, so on the cron path it fails essentially always ("query is too old").
     # Expected, not a bug — warning-level noise there would train us to ignore
     # this script's logs. Button removal + confirmation never expire.
-    calls = [
-        ("answerCallbackQuery",
-         {"callback_query_id": cq.get("id"), "text": label}, True),
+    calls = [                                                         # STEP [39]
         # Explicit empty keyboard removes the buttons; removal-by-omission is
         # not documented, so don't rely on it.
         ("editMessageReplyMarkup",
          {"chat_id": chat_id, "message_id": message_id,
           "reply_markup": {"inline_keyboard": []}}, False),
     ]
+    if cq.get("id"):                                                    # STEP [39] webhook already acknowledged
+        calls.insert(0, ("answerCallbackQuery",                         # STEP [39]
+                        {"callback_query_id": cq["id"], "text": label}, True))  # STEP [39]
     if not skip_message:                                               # STEP [10]
         # No reply_to_message_id: that 400s if the message was deleted.
         calls.append(("sendMessage", {"chat_id": chat_id, "text": label}, False))
@@ -240,7 +241,7 @@ def _confirm(token, chat_id, message_id, cq, status, skip_message=False):
                         method, type(exc).__name__, exc)
 
 
-def _post_approved_draft():                                            # STEP [10]
+def _post_approved_draft(expected_status="approved", override_path=None):  # STEP [39]
     """Re-read the state file, assert it is STILL 'approved', post to LinkedIn,
     and persist the outcome before returning.
 
@@ -264,9 +265,10 @@ def _post_approved_draft():                                            # STEP [1
         log.error("post: state file vanished/broke after approval — refusing to post")
         return False, None, "state file unreadable after approval", False, False
 
-    if fresh.get("status") != "approved":
+    if fresh.get("status") != expected_status:                          # STEP [39]
         bad = fresh.get("status")
-        log.error("post: re-read status=%s, expected 'approved' — refusing to post", bad)
+        log.error("post: re-read status=%s, expected %s, refusing to post",  # STEP [39]
+                  bad, expected_status)                               # STEP [39]
         fresh["status"] = "post_failed"
         fresh["post_error"] = f"re-read status was {bad!r}, refused to post"
         _save_state(fresh)
@@ -284,7 +286,9 @@ def _post_approved_draft():                                            # STEP [1
     image_url = fresh.get("image_url")
     image_source = fresh.get("image_source")
     image_ref = None
-    if image_url and image_source:                                     # STEP [12]
+    if override_path:                                                  # STEP [39]
+        image_ref = {"url": override_path, "source": "telegram_override"}  # STEP [39]
+    elif image_url and image_source:                                   # STEP [39]
         image_ref = {"url": image_url, "source": image_source}
 
     ok, result, image_attached = post_linkedin.post(draft, image_ref)  # STEP [12]

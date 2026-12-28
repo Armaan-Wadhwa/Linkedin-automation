@@ -25,6 +25,7 @@ permissions:
 
 concurrency:
   group: daily-digest       # MUST match daily.yml + approve.yml exactly (repo-wide group)
+  queue: max   # STEP [39] preserve pending webhook approvals
   cancel-in-progress: false
 
 jobs:

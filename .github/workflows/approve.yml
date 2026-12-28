@@ -31,10 +31,12 @@ permissions:
 
 concurrency:
   group: daily-digest       # MUST match daily.yml exactly (repo-wide group)
+  queue: max   # STEP [39] preserve pending webhook approvals
   cancel-in-progress: false
 
 jobs:
   approve:
+    if: vars.TELEGRAM_WEBHOOK_ENABLED != 'true'   # STEP [39] Telegram is webhook-only when active
     runs-on: ubuntu-latest
     # STEP [32] 10 -> 14: the long-poll budget alone is 9 min, plus checkout,
     # STEP [32] setup-python and pip install before it. 10 would clip the tail.
