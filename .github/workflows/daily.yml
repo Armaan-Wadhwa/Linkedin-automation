@@ -20,6 +20,7 @@ on:
   workflow_dispatch: {}     # manual runs for testing
 
 permissions:
+  actions: write            # STEP [38] start the separate approval poller
   contents: write           # needed to commit history.json + runs.log
 
 concurrency:
@@ -98,6 +99,7 @@ jobs:
         run: echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') outcome=$RUN_OUTCOME schedule=${SCHEDULE_CRON:-manual}" >> runs.log   # STEP [37]
 
       - name: Commit history and run log
+        id: persist   # STEP [38]
         if: always()
         run: |
           git config user.name "digest-bot"
@@ -106,6 +108,9 @@ jobs:
           # STEP [8] pending_post.json only exists when generation succeeded;
           # STEP [8] a bare git add of a missing file would fail this step.
           if [ -f pending_post.json ]; then git add pending_post.json; fi   # STEP [8]
+          if ! git diff --cached --quiet -- pending_post.json; then   # STEP [38]
+            echo "draft_changed=true" >> "$GITHUB_OUTPUT"   # STEP [38]
+          fi   # STEP [38]
           if git diff --cached --quiet; then
             echo "Nothing to commit."
           else
@@ -113,6 +118,19 @@ jobs:
             git pull --rebase origin ${{ github.ref_name }}
             git push
           fi
+
+      - name: Start Telegram approval poller   # STEP [38]
+        if: steps.gen.outcome == 'success' && steps.persist.outputs.draft_changed == 'true' && github.ref_name == github.event.repository.default_branch   # STEP [38]
+        env:   # STEP [38]
+          GH_TOKEN: ${{ github.token }}   # STEP [38]
+          GH_REPO: ${{ github.repository }}   # STEP [38]
+          APPROVAL_REF: ${{ github.event.repository.default_branch }}   # STEP [38]
+        run: |   # STEP [38]
+          if gh workflow run approve.yml --ref "$APPROVAL_REF"; then   # STEP [38]
+            echo "Telegram approval poller queued for the saved draft."   # STEP [38]
+          else   # STEP [38]
+            echo "::warning::Could not start immediate Telegram polling. Scheduled polling remains available."   # STEP [38]
+          fi   # STEP [38]
 
       # STEP [22] Was `== 'failure'`, which fires ONLY when the step ran and exited
       # STEP [22] non-zero. A failed setup/install leaves this step 'skipped', which
