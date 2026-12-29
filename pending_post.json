@@ -2,10 +2,12 @@
   "draft": "Google DeepMind is rolling out cryptanalysis safeguards on Gemini Carbon and Neon—without publishing a refusal rate.\n\nToday's AI news points to the same tension I keep seeing in software work: tighter safety rules and wider lab footprints.\n\n🔒 Gemini Carbon and Neon are getting safeguards to stop help with breaking widely used cryptography; post-quantum migration, security reviews, and textbook study stay allowed.\n\n🛡️ \"Removing a fraud prevention test from Claude\" reached the Hacker News front page today with 134 points and 116 comments.\n\n🧭 TechCrunch shared 5 lessons for AI founders competing in 2027 as OpenAI and Anthropic expand into new markets—advice from a VC and two tech executives.\n\nAs a developer, predictability is what I look for most in updates like these.\n\nWithout published refusal rates, engineers testing Carbon and Neon have to discover where legitimate defensive work hits a wall on their own.\n\nAnd 116 comments on a brief notice about removing a fraud prevention test from Claude shows how closely the community tracks changes to safety checks.\n\nOn the product side, OpenAI and Anthropic expanding into new markets keeps forcing founders to ask where their value holds when a major lab ships their roadmap.\n\nWhen you build on top of AI models today, what worries you more: undocumented safeguard changes or labs expanding into your market?\n\n#AI #Gemini #Claude #OpenAI #LLM",
   "created_utc": "2026-12-29T04:25:03.489093+00:00",
   "telegram_message_id": 437,
-  "status": "posting",
+  "status": "posted",
   "image_url": null,
   "image_source": null,
   "webhook_claim": "52448545071:1",
   "decided_utc": "2026-12-29T04:25:37.508779+00:00",
-  "callback_update_id": 523661639
+  "callback_update_id": 523661639,
+  "posted_utc": "2026-12-29T04:25:40.212591+00:00",
+  "linkedin_post_id": "urn:li:share:7543532666839678976"
 }
