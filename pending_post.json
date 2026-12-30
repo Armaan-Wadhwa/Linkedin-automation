@@ -2,7 +2,10 @@
   "draft": "153 native system queries on one PC just forced Anthropic to pull a silent module from Claude Desktop.\n\nWhen AI tools run locally on developer machines, silent inspection quickly becomes a trust issue.\n\nTrust, workspace tools, and 2027 forecasts shaped today's coverage:\n\n🛡️ Anthropic removed the undisclosed \"Umber Finch\" module from Claude Desktop after backlash called it \"spyware.\" Developer WildVariable uncovered 153 native system queries on his PC.\n\n📄 The Verge tried Claude's office suite, a Google Docs-style space for shareable documents beside the chatbot. The reviewer called it a step toward \"workplace slopification.\"\n\n🎨 Google AI Blog published its December 2026 recap, highlighting frontier and creative models: Gemini Titanium, Nano Banana 3, and Lyria 4.\n\n🔭 Vaibhav Sisinty shared an 18-minute YouTube video with eight 2027 predictions and a 14-prompt playbook. He cited Elon Musk calling 2027 \"even wilder\" and an Anthropic co-founder saying it will feel like \"10 times this year.\"\n\nAs a developer, the Umber Finch removal is the story I keep thinking about.\n\nWhen an assistant moves from a browser tab to a desktop app, the trust boundary changes.\n\nUsers catch quiet background calls quickly, and trust takes longer to rebuild.\n\nPutting shareable documents right beside a chatbot also makes sense on paper, though concerns about output quality remain hard to ignore.\n\nDo you install AI desktop apps on your main dev machine, or keep them strictly in the browser?\n\n#AI #LLM #Claude #Gemini #Anthropic",
   "created_utc": "2026-12-30T08:29:24.407029+00:00",
   "telegram_message_id": 440,
-  "status": "awaiting_approval",
+  "status": "posting",
   "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/dec-2026-ai-recap-hero-alt-mode.max-600x600.format-webp.webp",
-  "image_source": "story"
+  "image_source": "story",
+  "webhook_claim": "52712132748:1",
+  "decided_utc": "2026-12-30T08:30:02.148601+00:00",
+  "callback_update_id": 523661640
 }
