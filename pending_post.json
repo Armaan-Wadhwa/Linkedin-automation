@@ -2,10 +2,12 @@
   "draft": "Using the exact same AI model, one agent harness can cost 4x more than another.\n\nWhen I evaluate AI tools for dev work, raw benchmarks only tell half the story.\n\nCost control, security, and privacy are driving the conversation today.\n\nFive stories worth noting:\n\n💸 MarkTechPost ranked 15 agent harnesses on cost per solved task, permissions, model choice, license, and prompt size. With the same model, one harness can cost 4x more than another. Codex CLI came 1st.\n\n🔒 The FBI is reportedly investigating a cyberattack against Google where hackers stole code from two recently released Gemini AI models. Citing a person familiar with the matter, the Financial Times reports Google is working with the agency to resolve the Gemini 4 breach.\n\n🕵️ A Hacker News post with 433 points and 110 comments linked to a thread in the Anthropic subreddit claiming Anthropic replaced Umber Finch with Glistening Summit, calling both spyware.\n\n📦 Another Hacker News frontpage entry titled Request Your Claude Data drew 228 points and 29 comments.\n\n📝 TechCrunch published a guide on how to make the pesky \"write with Gemini\" pop-ups in Google Docs go away.\n\nFor engineers building with AI, the pattern across today's news is clear.\n\nBetween 4x cost swings, a code breach, and unwanted UI prompts, the tooling around a model needs the same scrutiny as the model itself.\n\nWhich agent harness are you running right now, and do you track cost per solved task?\n\n#AI #AIAgents #Gemini #Claude #LLM",
   "created_utc": "2026-12-31T07:26:57.910247+00:00",
   "telegram_message_id": 443,
-  "status": "posting",
+  "status": "posted",
   "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90#038;strip=all&#038;crop=0,0,100,100",
   "image_source": "story",
   "webhook_claim": "52928221034:1",
   "decided_utc": "2026-12-31T08:04:41.376562+00:00",
-  "callback_update_id": 523661641
+  "callback_update_id": 523661641,
+  "posted_utc": "2026-12-31T08:04:45.227922+00:00",
+  "linkedin_post_id": "urn:li:share:7544312574616551424"
 }
