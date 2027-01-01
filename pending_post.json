@@ -2,7 +2,10 @@
   "draft": "Anthropic quietly ran a hidden check called Umber Finch inside the Claude desktop app without telling users.\n\nAs a developer running AI tools locally, trust at the desktop-app layer matters just as much as model quality.\n\nHere is what stood out to me heading into 2027:\n\n🔍 Anthropic's hidden desktop check: Umber Finch ran inside the Claude desktop app from 15 to 27 December 2026 on fewer than 10% of personal accounts. Anthropic removed it and admitted the code went too far, though users then found two more checks in the same app.\n\n🤖 2027 AI agent outlook: A MarkTechPost guide covering 2020 to 2026 across OpenAI, Google, Anthropic, Kimi, and DeepSeek expects AI agents in 2027 to work longer, cost less for the same quality, and need more checking.\n\n🪦 The AI graveyard: TechCrunch is keeping a running list of AI projects and startups that shut down or missed expectations, citing Apple's repeatedly delayed Siri AI and OpenAI's messy \"super app\" launch.\n\n👀 Grok and Claude headline: Evolving AI Insights shared a headline claiming Elon Musk's Grok copied Claude and got caught, though no further details were available in the update to review yet.\n\nFor me, the takeaway is simple: fast launches are not enough anymore.\n\nWe still have to audit local desktop apps, verify longer-running agents, and look past delayed products.\n\nI am paying much closer attention to permissions and verification workflows before bringing new AI tools into my stack.\n\nFor developers using desktop AI apps, what checks or sandboxing do you put in place before giving them access to your machine?\n\n#AI #Claude #OpenAI #Grok #AIAgents",
   "created_utc": "2027-01-01T08:52:29.729873+00:00",
   "telegram_message_id": 447,
-  "status": "awaiting_approval",
+  "status": "posting",
   "image_url": "https://i2.ytimg.com/vi/5kfqlWzKqDA/hqdefault.jpg",
-  "image_source": "story"
+  "image_source": "story",
+  "webhook_claim": "53127655415:1",
+  "decided_utc": "2027-01-01T10:47:48.662322+00:00",
+  "callback_update_id": 523661643
 }
