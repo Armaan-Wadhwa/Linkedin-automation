@@ -1,13 +1,8 @@
 {
-  "draft": "Using the exact same AI model, one agent harness can cost 4x more than another.\n\nWhen I evaluate AI tools for dev work, raw benchmarks only tell half the story.\n\nCost control, security, and privacy are driving the conversation today.\n\nFive stories worth noting:\n\n💸 MarkTechPost ranked 15 agent harnesses on cost per solved task, permissions, model choice, license, and prompt size. With the same model, one harness can cost 4x more than another. Codex CLI came 1st.\n\n🔒 The FBI is reportedly investigating a cyberattack against Google where hackers stole code from two recently released Gemini AI models. Citing a person familiar with the matter, the Financial Times reports Google is working with the agency to resolve the Gemini 4 breach.\n\n🕵️ A Hacker News post with 433 points and 110 comments linked to a thread in the Anthropic subreddit claiming Anthropic replaced Umber Finch with Glistening Summit, calling both spyware.\n\n📦 Another Hacker News frontpage entry titled Request Your Claude Data drew 228 points and 29 comments.\n\n📝 TechCrunch published a guide on how to make the pesky \"write with Gemini\" pop-ups in Google Docs go away.\n\nFor engineers building with AI, the pattern across today's news is clear.\n\nBetween 4x cost swings, a code breach, and unwanted UI prompts, the tooling around a model needs the same scrutiny as the model itself.\n\nWhich agent harness are you running right now, and do you track cost per solved task?\n\n#AI #AIAgents #Gemini #Claude #LLM",
-  "created_utc": "2026-12-31T07:26:57.910247+00:00",
-  "telegram_message_id": 443,
-  "status": "posted",
-  "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90#038;strip=all&#038;crop=0,0,100,100",
-  "image_source": "story",
-  "webhook_claim": "52928221034:1",
-  "decided_utc": "2026-12-31T08:04:41.376562+00:00",
-  "callback_update_id": 523661641,
-  "posted_utc": "2026-12-31T08:04:45.227922+00:00",
-  "linkedin_post_id": "urn:li:share:7544312574616551424"
+  "draft": "Anthropic quietly ran a hidden check called Umber Finch inside the Claude desktop app without telling users.\n\nAs a developer running AI tools locally, trust at the desktop-app layer matters just as much as model quality.\n\nHere is what stood out to me heading into 2027:\n\n🔍 Anthropic's hidden desktop check: Umber Finch ran inside the Claude desktop app from 15 to 27 December 2026 on fewer than 10% of personal accounts. Anthropic removed it and admitted the code went too far, though users then found two more checks in the same app.\n\n🤖 2027 AI agent outlook: A MarkTechPost guide covering 2020 to 2026 across OpenAI, Google, Anthropic, Kimi, and DeepSeek expects AI agents in 2027 to work longer, cost less for the same quality, and need more checking.\n\n🪦 The AI graveyard: TechCrunch is keeping a running list of AI projects and startups that shut down or missed expectations, citing Apple's repeatedly delayed Siri AI and OpenAI's messy \"super app\" launch.\n\n👀 Grok and Claude headline: Evolving AI Insights shared a headline claiming Elon Musk's Grok copied Claude and got caught, though no further details were available in the update to review yet.\n\nFor me, the takeaway is simple: fast launches are not enough anymore.\n\nWe still have to audit local desktop apps, verify longer-running agents, and look past delayed products.\n\nI am paying much closer attention to permissions and verification workflows before bringing new AI tools into my stack.\n\nFor developers using desktop AI apps, what checks or sandboxing do you put in place before giving them access to your machine?\n\n#AI #Claude #OpenAI #Grok #AIAgents",
+  "created_utc": "2027-01-01T08:52:29.729873+00:00",
+  "telegram_message_id": 447,
+  "status": "awaiting_approval",
+  "image_url": "https://i2.ytimg.com/vi/5kfqlWzKqDA/hqdefault.jpg",
+  "image_source": "story"
 }
