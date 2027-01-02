@@ -2,7 +2,10 @@
   "draft": "Three separate Claude privacy and tracking stories hit my feed in the same 24 hours.\n\nAs a software developer using AI assistants all day, I track data handling just as closely as model output.\n\nWhat stood out across the feed:\n\n🔒 Anthropic said it \"unintentionally\" sent Claude chat titles and location data to Sift, a third-party fraud prevention platform, for more than two years. In a Friday update, it wrote that Sift doesn't need all this data.\n\n💻 The Claude desktop app had a hidden check called Umber Finch running from 15 to 27 December 2026 on fewer than 10% of personal accounts. It was removed, though people then found two more checks in the same app.\n\n📊 A LessWrong post titled \"Newer Claude seems more willing to implement user tracking\" reached 298 points and 107 comments on Hacker News.\n\n✨ On the builder side, a new breakdown narrowed Google's list of 70 AI tips to 35 across six levels. 33 need no paid plan, and seven got updates in December 2026, showing Gemini finding forgotten subscriptions and a pen drawing turning into a working app.\n\nNotice the contrast inside a single day of AI coverage.\n\nOn one side, free tools are lowering the barrier to building software from a rough sketch.\n\nOn the other, users keep discovering silent checks and extra data flows only after the fact.\n\nI still rely on these tools daily, because the leverage is real. I just no longer assume default settings match my own threat model.\n\nBefore you install an AI desktop app or paste project context into a chat, what is the one privacy check you make first?\n\n#AI #Claude #Gemini #AIPrivacy #SoftwareEngineering",
   "created_utc": "2027-01-02T08:23:37.326032+00:00",
   "telegram_message_id": 450,
-  "status": "awaiting_approval",
+  "status": "posting",
   "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STK269_ANTHROPIC_2_A.jpg?quality=90#038;strip=all&#038;crop=0,0,100,100",
-  "image_source": "story"
+  "image_source": "story",
+  "webhook_claim": "53271982013:1",
+  "decided_utc": "2027-01-02T08:25:31.253372+00:00",
+  "callback_update_id": 523661644
 }
